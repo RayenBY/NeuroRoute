@@ -1,0 +1,23 @@
+# environnements / dépendances
+.venv/
+venv/
+__pycache__/
+*.pyc
+app/web/node_modules/
+.ipynb_checkpoints/
+
+# fichiers générés à l'exécution (simulations SUMO, exécutions du notebook, comparaisons)
+app/runtime/
+sumo_city/
+notebook/sumo_city/
+neuroroute_models/
+neuroroute_models.zip
+app/models/active.txt
+
+# outils locaux
+.claude/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

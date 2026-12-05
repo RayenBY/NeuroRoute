@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* Thème « GPS nocturne » inspiré des GPS de jeux vidéo : nuit violet-marine, ruban rose néon, chiffres condensés */
+@theme {
+  --font-sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+  --font-display: "Barlow Condensed", "Fira Sans", sans-serif;
+
+  --color-primary: #ff4fa3;
+  --color-primary-hover: #ff7cbc;
+  --color-on-primary: #1a0716;
+  --color-secondary: #9887ef;
+  --color-accent: #ffc93c;
+  --color-bg: #0c0a1d;
+  --color-surface: #16132d;
+  --color-surface-2: #1f1b3c;
+  --color-fg: #eeeaff;
+  --color-heading: #ffffff;
+  --color-muted: #252047;
+  --color-muted-fg: #aaa4d2;
+  --color-border: #3b3468;
+  --color-line: #2c2752;
+  --color-destructive: #ff5a5f;
+  --color-ring: #ff4fa3;
+  --color-good: #3ddc84;
+  --color-warn: #fbb315;
+  --color-info: #5fd4ff;
+
+  /* méthodes (palette catégorielle validée pour fond sombre, ordre fixe) */
+  --color-m-rl: #338ced;
+  --color-m-reactive: #e76624;
+  --color-m-ann: #00a888;
+  --color-m-static: #d28e05;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  html { color-scheme: dark; }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.5;
+    background-image: radial-gradient(1200px 600px at 85% -10%, rgba(255, 79, 163, 0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(152, 135, 239, 0.08), transparent 60%);
+  }
+  :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; border-radius: 6px; }
+  button, [role="button"], a, label[for], select, input[type="range"], input[type="checkbox"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input[type="range"] { accent-color: var(--color-primary); }
+  .tabular { font-variant-numeric: tabular-nums; }
+  ::selection { background: rgba(255, 79, 163, 0.35); }
+  * { scrollbar-color: #3b3468 transparent; scrollbar-width: thin; }
+}
+
+@utility font-display { font-family: var(--font-display); letter-spacing: 0.01em; }
+@utility glow-pink { text-shadow: 0 0 18px rgba(255, 61, 154, 0.55), 0 2px 0 rgba(0, 0, 0, 0.6); }
+@utility glass { background: rgba(18, 14, 38, 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------------------------------------------------------------- carte MapLibre */
+.maplibregl-map { font-family: var(--font-sans); }
+.maplibregl-ctrl-group { background: rgba(18, 14, 38, 0.85) !important; border: 1px solid var(--color-line); box-shadow: none !important; }
+.maplibregl-ctrl-group button + button { border-top-color: var(--color-line) !important; }
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1) brightness(1.4); }
+.maplibregl-ctrl-attrib { background: rgba(12, 10, 29, 0.75) !important; color: var(--color-muted-fg); }
+.maplibregl-ctrl-attrib a { color: var(--color-fg) !important; }
+.maplibregl-ctrl-attrib-button { filter: invert(1); }
+.map-tip .maplibregl-popup-content { background: rgba(14, 11, 32, 0.95); color: var(--color-fg); border: 1px solid var(--color-border); border-radius: 8px; padding: 6px 10px; font-size: 12px; line-height: 1.45; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+.map-tip .maplibregl-popup-content b { color: #fff; }
+.map-tip .maplibregl-popup-content i { color: var(--color-muted-fg); font-style: normal; font-size: 11px; }
+.map-tip.maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: var(--color-border); }
+.map-tip.maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: var(--color-border); }
+.map-tip.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--color-border); }
+.map-tip.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--color-border); }
+.map-label { pointer-events: none; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #f3efff; font-size: 15px; text-shadow: 0 0 6px #000, 0 2px 3px #000; white-space: nowrap; }
+.map-label--school { color: #ffd6ec; font-size: 14px; }
+/* MapLibre positionne le marqueur via `transform` : la forme en goutte est portée par un élément intérieur */
+.map-pin { width: 34px; height: 40px; display: flex; align-items: flex-start; justify-content: center; pointer-events: none; }
+.map-pin__in { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+.map-pin__in span { transform: rotate(45deg); font-family: var(--font-display); font-weight: 700; font-size: 16px; color: #fff; }
+.map-pin--a .map-pin__in { background: #1f1b3c; }
+.map-pin--b .map-pin__in { background: var(--color-primary); }
+.map-pin--b span { color: #1a0716; }
+.map-car { filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35)) drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+.map-dest { width: 22px; height: 22px; border-radius: 50%; background: var(--color-primary); border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(255, 61, 154, 0.3), 0 0 24px rgba(255, 61, 154, 0.9); animation: dest-pulse 1.6s ease-out infinite; }
+@keyframes dest-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 61, 154, 0.55), 0 0 24px rgba(255, 61, 154, 0.9); } 100% { box-shadow: 0 0 0 18px rgba(255, 61, 154, 0), 0 0 24px rgba(255, 61, 154, 0.9); } }
+.map-incident { filter: drop-shadow(0 0 8px rgba(255, 59, 59, 0.8)); animation: inc-blink 1.2s steps(2) infinite; }
+@keyframes inc-blink { 50% { opacity: 0.55; } }
+
+/* ---------------------------------------------------------------- code du notebook */
+.nb-code { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; tab-size: 4; }
+.md h1 { @apply text-xl font-semibold text-heading mt-1 mb-2; }
+.md h2 { @apply text-lg font-semibold text-heading mt-1 mb-2; }
+.md h3 { @apply text-base font-semibold text-heading mt-1 mb-1.5; }
+.md p, .md li { @apply text-[14px] leading-relaxed text-fg; }
+.md ul { @apply list-disc pl-5 my-1.5 space-y-0.5; }
+.md ol { @apply list-decimal pl-5 my-1.5 space-y-0.5; }
+.md code { @apply font-mono text-[12.5px] bg-muted px-1 py-0.5 rounded text-[#ffc6e3]; }
+.md strong { @apply text-heading; }
+.md blockquote { @apply border-l-4 border-primary/60 bg-muted/40 pl-3 py-1 my-2 text-muted-fg; }
+.md table { @apply my-2 text-[13px] border-collapse; }
+.md th, .md td { @apply border border-line px-2 py-1 text-left; }
+.md th { @apply bg-muted font-semibold; }

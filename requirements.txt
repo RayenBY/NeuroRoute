@@ -1,0 +1,17 @@
+# NeuroRoute — application web locale + exécution du notebook
+# PyTorch CPU : pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+eclipse-sumo==1.29.0
+libsumo==1.29.0
+traci==1.29.0
+sumolib==1.29.0
+numpy
+scipy
+pandas
+matplotlib
+fastapi
+uvicorn[standard]
+python-multipart
+nbformat
+nbclient
+ipykernel
