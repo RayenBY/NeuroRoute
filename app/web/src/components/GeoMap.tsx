@@ -155,8 +155,16 @@ export default function GeoMap(props: Props) {
       map.addSource('nodes', { type: 'geojson', data: fc(geo.nodes.map((p, i) => point(p, { n: i }, i))) })
       map.addLayer({ id: 'nodes', type: 'circle', source: 'nodes', paint: {
         // ~860 intersections : petits points de loin, cliquables de près
-        'circle-radius': ['case', ['boolean', ['feature-state', 'hover'], false], 8, ['interpolate', ['linear'], ['zoom'], 14, 0.8, 16, 2.6, 18, 5]] as never,
-        'circle-color': '#ffffff', 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0.35, 16.5, 0.9] as never, 'circle-stroke-color': MAP_COLORS.route, 'circle-stroke-width': ['case', ['boolean', ['feature-state', 'hover'], false], 3, ['interpolate', ['linear'], ['zoom'], 14, 0, 16, 0.8, 18, 1.4]] as never,
+        // MapLibre : ["zoom"] doit être l'entrée d'un interpolate de premier niveau → le survol est testé à chaque palier
+        'circle-radius': ['interpolate', ['linear'], ['zoom'],
+          14, ['case', ['boolean', ['feature-state', 'hover'], false], 6, 1.8],
+          16, ['case', ['boolean', ['feature-state', 'hover'], false], 8, 3.2],
+          18, ['case', ['boolean', ['feature-state', 'hover'], false], 10, 5.5]] as never,
+        'circle-color': '#ffffff', 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0.55, 16.5, 0.95] as never, 'circle-stroke-color': MAP_COLORS.route,
+        'circle-stroke-width': ['interpolate', ['linear'], ['zoom'],
+          14, ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, 0],
+          16, ['case', ['boolean', ['feature-state', 'hover'], false], 3, 0.8],
+          18, ['case', ['boolean', ['feature-state', 'hover'], false], 3, 1.4]] as never,
         'circle-pitch-alignment': 'map',
       } })
 
